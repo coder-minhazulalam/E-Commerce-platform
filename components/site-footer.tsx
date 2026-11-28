@@ -73,6 +73,14 @@ export function SiteFooter({ onNotify }: SiteFooterProps) {
             </div>
             <ul className="space-y-2.5">
               <li>
+                <Link
+                  href="/account"
+                  className="text-xs text-[#434844] hover:text-[#1c1c19] transition-colors"
+                >
+                  My Orders & Exchanges
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={() => handleClientCare("Complimentary Shipping Inquiry")}

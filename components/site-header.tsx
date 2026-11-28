@@ -172,15 +172,14 @@ export function SiteHeader({
                         <span>Console</span>
                       </Link>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => openAuthModal("Update your Atelier patron account details")}
+                    <Link
+                      href="/account"
                       className="flex items-center gap-1.5 px-2.5 py-1 bg-[#243329] text-[#fed892] rounded-full text-xs font-medium cursor-pointer shadow-sm hover:opacity-90 transition-opacity"
-                      title={user.email}
+                      title="My Atelier Account & Orders"
                     >
                       <User className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline max-w-[90px] truncate">{user.fullName.split(" ")[0]}</span>
-                    </button>
+                    </Link>
                     <button
                       type="button"
                       onClick={logout}

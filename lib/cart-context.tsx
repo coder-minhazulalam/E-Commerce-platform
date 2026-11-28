@@ -104,6 +104,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       if (order) {
         localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+        // Also persist to all orders list for customer account history
+        const existingRaw = localStorage.getItem("ootfy_all_orders_v1");
+        const existingList: PlacedOrder[] = existingRaw ? JSON.parse(existingRaw) : [];
+        if (!existingList.some((o) => o.orderId === order.orderId)) {
+          existingList.unshift(order);
+          localStorage.setItem("ootfy_all_orders_v1", JSON.stringify(existingList));
+        }
       } else {
         localStorage.removeItem(ORDER_STORAGE_KEY);
       }
