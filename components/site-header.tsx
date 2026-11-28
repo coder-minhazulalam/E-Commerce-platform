@@ -120,88 +120,87 @@ export function SiteHeader({
                 </Link>
               </nav>
 
-              {/* Action Icons */}
+              {/* Action Icons or Sign In / Register */}
               <div className="flex items-center gap-4 lg:gap-6">
-                {/* Search Button */}
-                <button
-                  aria-label="Search"
-                  onClick={handleSearchClick}
-                  className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center cursor-pointer p-1.5 rounded-full hover:bg-black/5"
-                  type="button"
-                >
-                  <Search className="w-5 h-5" />
-                </button>
-
-                {/* Wishlist Button */}
-                <button
-                  aria-label="Wishlist"
-                  className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
-                  type="button"
-                >
-                  <Heart className="w-5 h-5" />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#755a21] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </button>
-
-                {/* Bag Button */}
-                <button
-                  aria-label="Bag"
-                  onClick={handleBagClick}
-                  className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
-                  type="button"
-                >
-                  <ShoppingBag className="w-5 h-5" />
-                  {effectiveCartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#243329] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm animate-pulse">
-                      {effectiveCartCount}
-                    </span>
-                  )}
-                </button>
-
-                {/* Account / Patron Profile */}
-                {isAuthenticated && user ? (
-                  <div className="flex items-center gap-2">
-                    {user.role === "admin" && (
-                      <Link
-                        href="/admin"
-                        className="flex items-center gap-1.5 px-3 py-1 bg-[#755a21] hover:bg-[#5c4618] text-white rounded-full text-xs font-semibold cursor-pointer shadow-sm transition-colors"
-                      >
-                        <span>Console</span>
-                      </Link>
-                    )}
-                    <Link
-                      href="/account"
-                      className="flex items-center gap-1.5 px-2.5 py-1 bg-[#243329] text-[#fed892] rounded-full text-xs font-medium cursor-pointer shadow-sm hover:opacity-90 transition-opacity"
-                      title="My Atelier Account & Orders"
-                    >
-                      <User className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline max-w-[90px] truncate">{user.fullName.split(" ")[0]}</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={logout}
-                      aria-label="Log Out"
-                      title="Log Out"
-                      className="p-1.5 text-[#737873] hover:text-red-700 transition-colors cursor-pointer"
-                    >
-                      <LogOut className="w-4 h-4" />
-                    </button>
-                  </div>
-                ) : (
+                {!isAuthenticated ? (
                   <button
-                    aria-label="Sign In"
-                    onClick={handleAccountClick}
-                    className="flex items-center hover:opacity-85 transition-opacity cursor-pointer p-1 rounded-full hover:bg-black/5"
                     type="button"
-                    title="Sign In"
+                    onClick={() => openAuthModal("Sign in or register to access OOTFY Atelier")}
+                    className="px-4 py-2 bg-[#243329] hover:bg-[#1a261e] text-[#fed892] hover:text-white text-xs uppercase tracking-widest font-semibold rounded-full border border-[#755a21]/50 shadow-sm transition-all cursor-pointer flex items-center gap-2"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#ebe8e3] text-[#243329] border border-[#c3c8c2] flex items-center justify-center text-xs font-semibold shadow-sm">
-                      <User className="w-4 h-4 text-[#243329]" />
-                    </div>
+                    <User className="w-3.5 h-3.5 text-[#fed892]" />
+                    <span>Sign In / Register</span>
                   </button>
+                ) : (
+                  <>
+                    {/* Search Button */}
+                    <button
+                      aria-label="Search"
+                      onClick={handleSearchClick}
+                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      type="button"
+                    >
+                      <Search className="w-5 h-5" />
+                    </button>
+
+                    {/* Wishlist Button */}
+                    <button
+                      aria-label="Wishlist"
+                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      type="button"
+                    >
+                      <Heart className="w-5 h-5" />
+                      {wishlistCount > 0 && (
+                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#755a21] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm">
+                          {wishlistCount}
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Bag Button */}
+                    <button
+                      aria-label="Bag"
+                      onClick={handleBagClick}
+                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      type="button"
+                    >
+                      <ShoppingBag className="w-5 h-5" />
+                      {effectiveCartCount > 0 && (
+                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#243329] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm animate-pulse">
+                          {effectiveCartCount}
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Account / Patron Profile */}
+                    <div className="flex items-center gap-2">
+                      {user?.role === "admin" && (
+                        <Link
+                          href="/admin"
+                          className="flex items-center gap-1.5 px-3 py-1 bg-[#755a21] hover:bg-[#5c4618] text-white rounded-full text-xs font-semibold cursor-pointer shadow-sm transition-colors"
+                        >
+                          <span>Console</span>
+                        </Link>
+                      )}
+                      <Link
+                        href="/account"
+                        className="flex items-center gap-1.5 px-2.5 py-1 bg-[#243329] text-[#fed892] rounded-full text-xs font-medium cursor-pointer shadow-sm hover:opacity-90 transition-opacity"
+                        title="My Atelier Account & Orders"
+                      >
+                        <User className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline max-w-[90px] truncate">{user?.fullName?.split(" ")[0]}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={logout}
+                        aria-label="Log Out"
+                        title="Log Out"
+                        className="p-1.5 text-[#737873] hover:text-red-700 transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
                 )}
               </div>
             </div>
