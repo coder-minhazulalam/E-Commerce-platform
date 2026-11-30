@@ -119,12 +119,12 @@ export function ProductCard({
 
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
       className="group flex flex-col relative select-none"
     >
       {/* Media Box - Structured 3:4 quiet luxury aspect ratio, Garment Only */}
-      <div className="relative w-full aspect-[3/4] bg-[#f6f3ee] overflow-hidden mb-3.5 cursor-pointer rounded-none border border-transparent group-hover:border-[#c3c8c2]/50 transition-all duration-300">
+      <div className="relative w-full aspect-[3/4] bg-[#f6f3ee] overflow-hidden mb-3.5 cursor-pointer rounded-none border border-transparent group-hover:border-[#c3c8c2]/50 group-hover:shadow-md transition-all duration-500 ease-out">
         {/* Placeholder skeleton while loading */}
         {!imageLoaded && (
           <div className="absolute inset-0 bg-[#ebe8e3] animate-pulse" />
@@ -163,13 +163,15 @@ export function ProductCard({
           </span>
         )}
 
-        {/* Wishlist Button with Lucide Heart */}
+        {/* Wishlist Button with Lucide Heart & Spring Micro-interaction */}
         <motion.button
-          whileTap={{ scale: 1.25 }}
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.88 }}
+          transition={{ type: "spring", stiffness: 400, damping: 17 }}
           type="button"
           aria-label={`Save ${product.name} to wishlist`}
           onClick={handleHeartClick}
-          className={`wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm shadow-sm transition-all duration-200 hover:scale-110 cursor-pointer z-20 ${
+          className={`wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm shadow-sm transition-colors duration-200 cursor-pointer z-20 ${
             popping ? "heart-pop" : ""
           } ${
             isWishlisted
@@ -196,7 +198,9 @@ export function ProductCard({
             <span>View Details</span>
           </Link>
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
             type="button"
             aria-label={`Quick add ${product.name} to bag`}
             onClick={(e) => {

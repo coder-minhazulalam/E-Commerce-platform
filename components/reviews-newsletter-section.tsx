@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Star, Check, ArrowRight } from "lucide-react";
 
 interface ReviewsNewsletterSectionProps {
@@ -23,13 +24,23 @@ export function ReviewsNewsletterSection({ onNotify }: ReviewsNewsletterSectionP
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Reviews Block */}
-          <div className="lg:col-span-7 flex flex-col gap-6 lg:gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="lg:col-span-7 flex flex-col gap-6 lg:gap-8"
+          >
             <span className="text-[11px] uppercase text-[#755a21] tracking-widest font-medium">
               Client Dispatches
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Review 1 */}
-              <div className="bg-[#f6f3ee] p-6 lg:p-8 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#755a21] hover:shadow-sm">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3 }}
+                className="bg-[#f6f3ee] p-6 lg:p-8 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30 transition-shadow duration-300 hover:border-[#755a21] hover:shadow-md"
+              >
                 <div className="flex items-center gap-1 mb-2">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-[#755a21] text-[#755a21]" />
@@ -44,10 +55,14 @@ export function ReviewsNewsletterSection({ onNotify }: ReviewsNewsletterSectionP
                   </p>
                   <p className="text-xs text-[#737873] mt-0.5">Dhaka · Verified Client</p>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Review 2 */}
-              <div className="bg-[#f6f3ee] p-6 lg:p-8 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30 transition-all duration-300 hover:-translate-y-1 hover:border-[#755a21] hover:shadow-sm">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3 }}
+                className="bg-[#f6f3ee] p-6 lg:p-8 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30 transition-shadow duration-300 hover:border-[#755a21] hover:shadow-md"
+              >
                 <div className="flex items-center gap-1 mb-2">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-[#755a21] text-[#755a21]" />
@@ -62,12 +77,18 @@ export function ReviewsNewsletterSection({ onNotify }: ReviewsNewsletterSectionP
                   </p>
                   <p className="text-xs text-[#737873] mt-0.5">Chattogram · Verified Client</p>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Newsletter Box */}
-          <div className="lg:col-span-5 bg-[#f0ede9] p-6 lg:p-10 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+            className="lg:col-span-5 bg-[#f0ede9] p-6 lg:p-10 flex flex-col justify-between gap-6 border border-[#c3c8c2]/30"
+          >
             <div>
               <span className="text-[11px] uppercase text-[#755a21] block mb-2 tracking-widest font-medium">
                 Private List
@@ -108,7 +129,7 @@ export function ReviewsNewsletterSection({ onNotify }: ReviewsNewsletterSectionP
                 </p>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

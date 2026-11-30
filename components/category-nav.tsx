@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 
 const CATEGORIES = [
   { id: "all", label: "ALL PIECES" },
@@ -30,16 +31,24 @@ export function CategoryNav({ activeCategory, onSelectCategory }: CategoryNavPro
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
-              <button
+              <motion.button
                 key={cat.id}
                 type="button"
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onSelectCategory(cat.id)}
-                className={`cat-nav-item text-xs uppercase tracking-wider cursor-pointer font-medium transition-colors ${
+                className={`cat-nav-item text-xs uppercase tracking-wider cursor-pointer font-medium transition-colors relative py-1 ${
                   isActive ? "active text-[#1c1c19] font-semibold" : "text-[#434844] hover:text-[#1c1c19]"
                 }`}
               >
-                {cat.label}
-              </button>
+                <span>{cat.label}</span>
+                {isActive && (
+                  <motion.div
+                    layoutId="categoryActiveIndicator"
+                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#243329]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </motion.button>
             );
           })}
         </nav>

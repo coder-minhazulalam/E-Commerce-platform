@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { type OotfyProduct } from "../lib/products";
 import { ProductCard } from "./product-card";
@@ -12,6 +13,26 @@ interface BestSellersSectionProps {
   onToggleWishlist?: (product: OotfyProduct) => void;
   wishlistIds?: Set<string>;
 }
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.25, 1, 0.5, 1] },
+  },
+};
 
 export function BestSellersSection({
   products,
@@ -28,7 +49,13 @@ export function BestSellersSection({
   return (
     <section className="w-full bg-[#fcf9f4] py-16 lg:py-24">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-        <div className="flex items-end justify-between mb-8 lg:mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex items-end justify-between mb-8 lg:mb-12"
+        >
           <div>
             <span className="text-[11px] uppercase text-[#755a21] block mb-1 tracking-widest font-medium">
               Atelier Signatures
@@ -44,19 +71,26 @@ export function BestSellersSection({
             <span>Shop All</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-40px" }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+        >
           {bestSellerProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickAdd={onQuickAdd}
-              onToggleWishlist={onToggleWishlist}
-              isWishlisted={wishlistIds.has(product.id)}
-            />
+            <motion.div key={product.id} variants={itemVariants}>
+              <ProductCard
+                product={product}
+                onQuickAdd={onQuickAdd}
+                onToggleWishlist={onToggleWishlist}
+                isWishlisted={wishlistIds.has(product.id)}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
