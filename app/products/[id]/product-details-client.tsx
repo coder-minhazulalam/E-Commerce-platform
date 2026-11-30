@@ -363,14 +363,14 @@ export function ProductDetailsClient({
               {/* Left Column: Photographic Gallery (7 Cols) */}
               <div className="lg:col-span-7 flex flex-col">
                 {/* Master Preview Image */}
-                <div className="relative aspect-[4/5] sm:aspect-[3/4] bg-[#f6f3ee] overflow-hidden border border-[#c3c8c2]/50 shadow-sm group">
+                <div className="relative aspect-[4/5] sm:aspect-[3/4] bg-[#f6f3ee] overflow-hidden border border-[#c3c8c2]/50 shadow-sm group flex items-center justify-center p-2 sm:p-4">
                   <Image
                     src={activeImage}
                     alt={activeProduct.name}
                     fill
                     unoptimized
                     priority
-                    className="object-cover object-center transition-all duration-500 group-hover:scale-102"
+                    className="object-contain object-center transition-all duration-500 group-hover:scale-102 drop-shadow-sm"
                   />
 
                   {/* Top-Left Pill Badge: [ 01 / HERO VIEW ] */}
@@ -433,7 +433,7 @@ export function ProductDetailsClient({
                           alt={`${activeProduct.name} ${img.tag}`}
                           fill
                           unoptimized
-                          className="object-cover object-center"
+                          className="object-contain object-center p-1"
                         />
                         {/* Label Pill at bottom */}
                         <div

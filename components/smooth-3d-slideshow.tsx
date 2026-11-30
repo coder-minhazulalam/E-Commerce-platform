@@ -48,7 +48,7 @@ export interface Smooth3DSlideshowProps {
 export const DEFAULT_DRESS_SLIDES: Slide[] = [
   {
     image: {
-      src: "/assets/products/ivory-panjabi-embroidered.jpg",
+      src: "/assets/products/ivory-panjabi-embroidered-hd.jpg",
       alt: "Embroidered Ivory Panjabi",
     },
     title: "Embroidered Ivory Panjabi\nHandloom Cotton-Silk · Atelier 01",
@@ -69,7 +69,7 @@ export const DEFAULT_DRESS_SLIDES: Slide[] = [
   },
   {
     image: {
-      src: "/assets/products/midnight-double-breasted-blazer.jpg",
+      src: "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       alt: "Midnight Double-Breasted Wool Blazer",
     },
     title: "Midnight Wool Blazer\nBespoke Double-Breasted Atelier Tailoring",
@@ -83,14 +83,14 @@ export const DEFAULT_DRESS_SLIDES: Slide[] = [
   },
   {
     image: {
-      src: "/assets/products/botanical-jamdani-lehenga.jpg",
+      src: "/assets/products/botanical-jamdani-lehenga-hd.jpg",
       alt: "Botanical Jamdani Weave Lehenga",
     },
     title: "Botanical Jamdani Lehenga\nHeritage Zari & Emerald Silk Weave",
   },
   {
     image: {
-      src: "/assets/products/obsidian-black-panjabi.jpg",
+      src: "/assets/products/obsidian-black-panjabi-hd.jpg",
       alt: "Obsidian Black Minimal Panjabi",
     },
     title: "Obsidian Black Panjabi\nPure Cotton Minimalist Scalloped Silhouette",

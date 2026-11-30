@@ -18,14 +18,14 @@ interface ProductCardProps {
 // 100% Clothing-Only / Garment-Only photographic mapping (NO human models/people, NO brand watermarks)
 export const PRODUCT_IMAGE_MAP: Record<string, string> = {
   // Panjabis (Men)
-  "OOT-PAN-001": "/assets/products/ivory-panjabi-embroidered.jpg",
+  "OOT-PAN-001": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
   "OOT-PAN-005": "/assets/eid/eid-espresso-panjabi.jpg",
-  "OOT-PAN-011": "/assets/products/ivory-panjabi-embroidered.jpg",
-  "OOT-PAN-014": "/assets/products/obsidian-black-panjabi.jpg",
-  "OOT-PAN-019": "/assets/products/ivory-panjabi-embroidered.jpg",
-  "OOT-PAN-025": "/assets/products/ivory-panjabi-embroidered.jpg",
-  "OOT-PAN-030": "/assets/products/obsidian-black-panjabi.jpg",
-  "OOT-PAN-039": "/assets/products/slate-grey-panjabi.jpg",
+  "OOT-PAN-011": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
+  "OOT-PAN-014": "/assets/products/obsidian-black-panjabi-hd.jpg",
+  "OOT-PAN-019": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
+  "OOT-PAN-025": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
+  "OOT-PAN-030": "/assets/products/obsidian-black-panjabi-hd.jpg",
+  "OOT-PAN-039": "/assets/products/slate-grey-panjabi-hd.jpg",
   "OOT-PAN-040": "/assets/eid/eid-espresso-panjabi.jpg",
 
   // Sarees (Women)
@@ -34,56 +34,56 @@ export const PRODUCT_IMAGE_MAP: Record<string, string> = {
   "OOT-SAR-009": "/assets/eid/eid-folded-silks.jpg",
   "OOT-SAR-021": "/assets/products/jamdani-saree-clean.jpg",
   "OOT-SAR-026": "/assets/eid/eid-folded-silks.jpg",
-  "OOT-SAR-031": "/assets/products/crimson-khadi-saree.jpg",
+  "OOT-SAR-031": "/assets/products/crimson-khadi-saree-hd.jpg",
   "OOT-SAR-034": "/assets/eid/eid-folded-silks.jpg",
   "OOT-SAR-038": "/assets/products/jamdani-saree-clean.jpg",
 
   // Blazers & Suits (Men)
-  "OOT-BLZ-003": "/assets/products/midnight-double-breasted-blazer.jpg",
-  "OOT-SUT-010": "/assets/products/midnight-double-breasted-blazer.jpg",
-  "OOT-BLZ-023": "/assets/products/midnight-double-breasted-blazer.jpg",
-  "OOT-BLZ-036": "/assets/products/midnight-double-breasted-blazer.jpg",
-  "OOT-BLZ-042": "/assets/products/midnight-double-breasted-blazer.jpg",
+  "OOT-BLZ-003": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
+  "OOT-SUT-010": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
+  "OOT-BLZ-023": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
+  "OOT-BLZ-036": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
+  "OOT-BLZ-042": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
 
   // Three-Piece & Salwar Kameez (Women)
   "OOT-TRP-004": "/assets/products/tangail-cotton-suit.png",
   "OOT-SLW-018": "/assets/products/tangail-cotton-suit.png",
   "OOT-TRP-024": "/assets/products/tangail-cotton-suit.png",
-  "OOT-TRP-032": "/assets/products/layered-muslin-angrakha.jpg",
+  "OOT-TRP-032": "/assets/products/layered-muslin-angrakha-hd.jpg",
 
   // Kurtis (Women)
   "OOT-KUR-017": "/assets/eid/nocturne-garment-clean.jpg",
   "OOT-KUR-033": "/assets/eid/nocturne-garment-clean.jpg",
 
   // Lehengas (Women)
-  "OOT-LHN-013": "/assets/products/botanical-jamdani-lehenga.jpg",
-  "OOT-LHN-029": "/assets/products/botanical-jamdani-lehenga.jpg",
-  "OOT-LHN-037": "/assets/products/botanical-jamdani-lehenga.jpg",
+  "OOT-LHN-013": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
+  "OOT-LHN-029": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
+  "OOT-LHN-037": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
 
   // Shirts (Men)
-  "OOT-SHT-007": "/assets/products/mandarin-cotton-shirt.jpg",
-  "OOT-SHT-012": "/assets/products/mandarin-cotton-shirt.jpg",
-  "OOT-SHT-022": "/assets/products/mandarin-cotton-shirt.jpg",
-  "OOT-SHT-028": "/assets/products/mandarin-cotton-shirt.jpg",
-  "OOT-SHT-041": "/assets/products/mandarin-cotton-shirt.jpg",
-  "OOT-SHT-044": "/assets/products/mandarin-cotton-shirt.jpg",
+  "OOT-SHT-007": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-012": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-022": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-028": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-041": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-044": "/assets/products/mandarin-cotton-shirt-hd.jpg",
 
   // Pants & Trousers (Men)
-  "OOT-PNT-008": "/assets/products/tailored-gurkha-trousers.jpg",
-  "OOT-PNT-020": "/assets/products/tailored-gurkha-trousers.jpg",
-  "OOT-PNT-027": "/assets/products/tailored-gurkha-trousers.jpg",
-  "OOT-PNT-035": "/assets/products/tailored-gurkha-trousers.jpg",
-  "OOT-PNT-043": "/assets/products/tailored-gurkha-trousers.jpg",
+  "OOT-PNT-008": "/assets/products/tailored-gurkha-trousers-hd.jpg",
+  "OOT-PNT-020": "/assets/products/tailored-gurkha-trousers-hd.jpg",
+  "OOT-PNT-027": "/assets/products/tailored-gurkha-trousers-hd.jpg",
+  "OOT-PNT-035": "/assets/products/tailored-gurkha-trousers-hd.jpg",
+  "OOT-PNT-043": "/assets/products/tailored-gurkha-trousers-hd.jpg",
 
   // Kids Collection
-  "OOT-KID-015": "/assets/products/boys-olive-khadi-panjabi.jpg",
-  "OOT-KID-016": "/assets/products/girls-fine-chanderi-kurti.jpg",
-  "OOT-KID-045": "/assets/products/boys-olive-khadi-panjabi.jpg",
-  "OOT-KID-046": "/assets/products/girls-fine-chanderi-kurti.jpg",
-  "OOT-KID-047": "/assets/products/boys-olive-khadi-panjabi.jpg",
-  "OOT-KID-048": "/assets/products/girls-fine-chanderi-kurti.jpg",
-  "OOT-KID-049": "/assets/products/boys-olive-khadi-panjabi.jpg",
-  "OOT-KID-050": "/assets/products/girls-fine-chanderi-kurti.jpg"
+  "OOT-KID-015": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
+  "OOT-KID-016": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
+  "OOT-KID-045": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
+  "OOT-KID-046": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
+  "OOT-KID-047": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
+  "OOT-KID-048": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
+  "OOT-KID-049": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
+  "OOT-KID-050": "/assets/products/girls-fine-chanderi-kurti-hd.jpg"
 };
 
 export function ProductCard({

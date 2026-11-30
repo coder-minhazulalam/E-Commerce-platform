@@ -81,7 +81,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered.jpg",
+      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-embroidered-ivory/hanging_studio.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-embroidered-ivory/collar_threadwork_macro.jpg",
       "back_view": "/assets/products/men/panjabi-embroidered-ivory/back_drape.jpg",
@@ -168,7 +168,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer.jpg",
+      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       "hanging_view": "/assets/products/men/blazer-tailored-olive-linen/wooden_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/blazer-tailored-olive-linen/lapel_horn_button_macro.jpg",
       "back_view": "/assets/products/men/blazer-tailored-olive-linen/vented_back.jpg",
@@ -346,7 +346,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-mandarin-white/brass_hanger_studio.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-mandarin-white/pearl_button_placket_macro.jpg",
       "back_view": "/assets/products/men/shirt-mandarin-white/pleated_yoke_back.jpg",
@@ -392,7 +392,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/tailored-gurkha-trousers.jpg",
+      "hero_flatlay": "/assets/products/tailored-gurkha-trousers-hd.jpg",
       "hanging_view": "/assets/products/men/trouser-pleated-sand-linen/trouser_bar_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/trouser-pleated-sand-linen/side_buckle_pleat_macro.jpg",
       "back_view": "/assets/products/men/trouser-pleated-sand-linen/rear_welt_pockets_back.jpg",
@@ -479,7 +479,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer.jpg",
+      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       "hanging_view": "/assets/products/men/suit-structured-charcoal-wool/valet_stand_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/suit-structured-charcoal-wool/notch_lapel_stitch_macro.jpg",
       "back_view": "/assets/products/men/suit-structured-charcoal-wool/double_vent_back.jpg",
@@ -525,7 +525,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered.jpg",
+      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-dhakai-handloom-ivory/studio_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-dhakai-handloom-ivory/geometric_needlework_macro.jpg",
       "back_view": "/assets/products/men/panjabi-dhakai-handloom-ivory/high_slit_profile_back.jpg",
@@ -570,7 +570,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/overshirt-atelier-linen-olive/natural_oak_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/overshirt-atelier-linen-olive/bellow_pocket_texture_macro.jpg",
       "back_view": "/assets/products/men/overshirt-atelier-linen-olive/straight_yoke_back.jpg",
@@ -607,7 +607,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "Bespoke Order (14 Days Crafting)",
     "images": {
-      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga.jpg",
+      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
       "hanging_view": "/assets/products/women/lehenga-botanical-jamdani-ecru/mannequin_volumetric_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/lehenga-botanical-jamdani-ecru/kalidar_zari_vine_macro.jpg",
       "back_view": "/assets/products/women/lehenga-botanical-jamdani-ecru/tassled_latkan_back.jpg",
@@ -653,7 +653,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/obsidian-black-panjabi.jpg",
+      "hero_flatlay": "/assets/products/obsidian-black-panjabi-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-obsidian-black-minimal/black_metal_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-obsidian-black-minimal/gunmetal_snap_macro.jpg",
       "back_view": "/assets/products/men/panjabi-obsidian-black-minimal/streamlined_spine_back.jpg",
@@ -699,7 +699,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi.jpg",
+      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
       "hanging_view": "/assets/products/kids/panjabi-junior-jamdani-ivory/child_wooden_hanger.jpg",
       "fabric_macro_detail": "/assets/products/kids/panjabi-junior-jamdani-ivory/soft_yoke_jamdani_macro.jpg",
       "back_view": "/assets/products/kids/panjabi-junior-jamdani-ivory/relaxed_kid_cut_back.jpg",
@@ -744,7 +744,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti.jpg",
+      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
       "hanging_view": "/assets/products/kids/kurti-girls-chanderi-blush/petite_mannequin_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/kurti-girls-chanderi-blush/scallop_booti_macro.jpg",
       "back_view": "/assets/products/kids/kurti-girls-chanderi-blush/keyhole_button_back.jpg",
@@ -881,7 +881,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered.jpg",
+      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-fine-khadi-oatmeal/rustic_wooden_hanger.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-fine-khadi-oatmeal/slub_khadi_stud_macro.jpg",
       "back_view": "/assets/products/men/panjabi-fine-khadi-oatmeal/contrast_yoke_back.jpg",
@@ -927,7 +927,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/tailored-gurkha-trousers.jpg",
+      "hero_flatlay": "/assets/products/tailored-gurkha-trousers-hd.jpg",
       "hanging_view": "/assets/products/men/trouser-tailored-charcoal-wool/clamping_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/trouser-tailored-charcoal-wool/blind_hem_crease_macro.jpg",
       "back_view": "/assets/products/men/trouser-tailored-charcoal-wool/curtain_waistband_back.jpg",
@@ -1006,7 +1006,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-pleated-bib-tuxedo/tuxedo_stand_hanger.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-pleated-bib-tuxedo/micro_pintuck_bib_macro.jpg",
       "back_view": "/assets/products/men/shirt-pleated-bib-tuxedo/french_cuff_back.jpg",
@@ -1051,7 +1051,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer.jpg",
+      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       "hanging_view": "/assets/products/men/blazer-bandhgala-sand-matka/sculpted_torso_hanger.jpg",
       "fabric_macro_detail": "/assets/products/men/blazer-bandhgala-sand-matka/brass_button_collar_macro.jpg",
       "back_view": "/assets/products/men/blazer-bandhgala-sand-matka/tailored_waist_seam_back.jpg",
@@ -1142,7 +1142,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered.jpg",
+      "hero_flatlay": "/assets/products/ivory-panjabi-embroidered-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-tussar-rib-cream/sculpted_hanger_studio.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-tussar-rib-cream/jacquard_rib_texture_macro.jpg",
       "back_view": "/assets/products/men/panjabi-tussar-rib-cream/deep_pocket_profile_back.jpg",
@@ -1224,7 +1224,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/tailored-gurkha-trousers.jpg",
+      "hero_flatlay": "/assets/products/tailored-gurkha-trousers-hd.jpg",
       "hanging_view": "/assets/products/men/pants-relaxed-silk-linen-ivory/drawstring_clamp_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/pants-relaxed-silk-linen-ivory/woven_cord_eyelet_macro.jpg",
       "back_view": "/assets/products/men/pants-relaxed-silk-linen-ivory/vented_ankle_hem_back.jpg",
@@ -1265,7 +1265,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-indigo-khadi-bandcollar/rustic_peg_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-indigo-khadi-bandcollar/indigo_slub_bonebutton_macro.jpg",
       "back_view": "/assets/products/men/shirt-indigo-khadi-bandcollar/reinforced_yoke_back.jpg",
@@ -1306,7 +1306,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "Made-to-Order (10 Days)",
     "images": {
-      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga.jpg",
+      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
       "hanging_view": "/assets/products/women/lehenga-tissue-organza-sand/can-can_flared_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/lehenga-tissue-organza-sand/cord_embroidery_border_macro.jpg",
       "back_view": "/assets/products/women/lehenga-tissue-organza-sand/bustier_tie_back.jpg",
@@ -1357,7 +1357,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/obsidian-black-panjabi.jpg",
+      "hero_flatlay": "/assets/products/obsidian-black-panjabi-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-minimalist-linen-sand/studio_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-minimalist-linen-sand/french_seam_texture_macro.jpg",
       "back_view": "/assets/products/men/panjabi-minimalist-linen-sand/vented_silhouette_back.jpg",
@@ -1399,7 +1399,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "Limited Release — 2 Pieces",
     "images": {
-      "hero_flatlay": "/assets/products/crimson-khadi-saree.jpg",
+      "hero_flatlay": "/assets/products/crimson-khadi-saree-hd.jpg",
       "hanging_view": "/assets/products/women/saree-khadi-jamdani-crimson/heritage_arch_drape.jpg",
       "fabric_macro_detail": "/assets/products/women/saree-khadi-jamdani-crimson/gold_paisley_weft_macro.jpg",
       "back_view": "/assets/products/women/saree-khadi-jamdani-crimson/unstitched_blouse_back.jpg",
@@ -1445,7 +1445,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/layered-muslin-angrakha.jpg",
+      "hero_flatlay": "/assets/products/layered-muslin-angrakha-hd.jpg",
       "hanging_view": "/assets/products/women/threepiece-angrakha-muslin-ivory/mannequin_overlap_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/threepiece-angrakha-muslin-ivory/latkan_cord_tassel_macro.jpg",
       "back_view": "/assets/products/women/threepiece-angrakha-muslin-ivory/fluid_flare_back.jpg",
@@ -1573,7 +1573,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/tailored-gurkha-trousers.jpg",
+      "hero_flatlay": "/assets/products/tailored-gurkha-trousers-hd.jpg",
       "hanging_view": "/assets/products/women/pants-wideleg-rawsilk-sand/vertical_leg_fall_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/pants-wideleg-rawsilk-sand/slub_silk_waistband_macro.jpg",
       "back_view": "/assets/products/women/pants-wideleg-rawsilk-sand/tailored_dart_profile_back.jpg",
@@ -1617,7 +1617,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer.jpg",
+      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       "hanging_view": "/assets/products/women/vest-tuxedo-rawsilk-ivory/tailor_mannequin_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/vest-tuxedo-rawsilk-ivory/shawl_lapel_welt_macro.jpg",
       "back_view": "/assets/products/women/vest-tuxedo-rawsilk-ivory/cinched_buckle_back.jpg",
@@ -1654,7 +1654,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "Bespoke Order (18 Days Crafting)",
     "images": {
-      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga.jpg",
+      "hero_flatlay": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
       "hanging_view": "/assets/products/women/lehenga-indigo-jamdani-zari/monumental_flare_hang.jpg",
       "fabric_macro_detail": "/assets/products/women/lehenga-indigo-jamdani-zari/silver_gold_bel_macro.jpg",
       "back_view": "/assets/products/women/lehenga-indigo-jamdani-zari/handwoven_dori_back.jpg",
@@ -1742,7 +1742,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/slate-grey-panjabi.jpg",
+      "hero_flatlay": "/assets/products/slate-grey-panjabi-hd.jpg",
       "hanging_view": "/assets/products/men/panjabi-minimalist-slate-grey/steel_hanger_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/panjabi-minimalist-slate-grey/hidden_snap_collar_macro.jpg",
       "back_view": "/assets/products/men/panjabi-minimalist-slate-grey/clean_shoulder_back.jpg",
@@ -1828,7 +1828,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-camp-collar-sand-linen/sunlit_breeze_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-camp-collar-sand-linen/camp_collar_horn_button_macro.jpg",
       "back_view": "/assets/products/men/shirt-camp-collar-sand-linen/straight_box_pleat_back.jpg",
@@ -1868,7 +1868,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer.jpg",
+      "hero_flatlay": "/assets/products/midnight-double-breasted-blazer-hd.jpg",
       "hanging_view": "/assets/products/men/blazer-doublebreasted-midnight-wool/sartorial_stand_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/blazer-doublebreasted-midnight-wool/peak_lapel_buttonhole_macro.jpg",
       "back_view": "/assets/products/men/blazer-doublebreasted-midnight-wool/double_flapped_vent_back.jpg",
@@ -1914,7 +1914,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/tailored-gurkha-trousers.jpg",
+      "hero_flatlay": "/assets/products/tailored-gurkha-trousers-hd.jpg",
       "hanging_view": "/assets/products/men/pants-gurkha-alabaster-twill/buckle_detail_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/pants-gurkha-alabaster-twill/brass_gurkha_buckles_macro.jpg",
       "back_view": "/assets/products/men/pants-gurkha-alabaster-twill/split_waistband_back.jpg",
@@ -1954,7 +1954,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-raw-silk-ecru-matka/minimal_hanger_view.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-raw-silk-ecru-matka/matka_slub_texture_macro.jpg",
       "back_view": "/assets/products/men/shirt-raw-silk-ecru-matka/clean_curved_hem_back.jpg",
@@ -1995,7 +1995,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi.jpg",
+      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
       "hanging_view": "/assets/products/kids/panjabi-boys-olive-khadi/nursery_wooden_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/panjabi-boys-olive-khadi/wood_toggle_button_macro.jpg",
       "back_view": "/assets/products/kids/panjabi-boys-olive-khadi/soft_vent_back.jpg",
@@ -2035,7 +2035,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti.jpg",
+      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
       "hanging_view": "/assets/products/kids/kurti-girls-jamdani-coral/petite_studio_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/kurti-girls-jamdani-coral/coral_flora_weft_macro.jpg",
       "back_view": "/assets/products/kids/kurti-girls-jamdani-coral/gentle_gathers_back.jpg",
@@ -2080,7 +2080,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi.jpg",
+      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
       "hanging_view": "/assets/products/kids/kurta-junior-sand-linen/small_brass_hanger.jpg",
       "fabric_macro_detail": "/assets/products/kids/kurta-junior-sand-linen/linen_texture_roundhem_macro.jpg",
       "back_view": "/assets/products/kids/kurta-junior-sand-linen/kid_pleated_yoke_back.jpg",
@@ -2120,7 +2120,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti.jpg",
+      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
       "hanging_view": "/assets/products/kids/dress-girls-organza-champagne/tiered_float_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/dress-girls-organza-champagne/organza_zari_scallop_macro.jpg",
       "back_view": "/assets/products/kids/dress-girls-organza-champagne/silk_sash_bow_back.jpg",
@@ -2160,7 +2160,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi.jpg",
+      "hero_flatlay": "/assets/products/boys-olive-khadi-panjabi-hd.jpg",
       "hanging_view": "/assets/products/kids/waistcoat-boys-bandhgala-sand/formal_junior_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/waistcoat-boys-bandhgala-sand/miniature_brass_button_macro.jpg",
       "back_view": "/assets/products/kids/waistcoat-boys-bandhgala-sand/cinch_strap_back.jpg",
@@ -2200,7 +2200,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti.jpg",
+      "hero_flatlay": "/assets/products/girls-fine-chanderi-kurti-hd.jpg",
       "hanging_view": "/assets/products/kids/kurti-junior-monochrome-muslin/child_boutique_hang.jpg",
       "fabric_macro_detail": "/assets/products/kids/kurti-junior-monochrome-muslin/geometric_chalk_motif_macro.jpg",
       "back_view": "/assets/products/kids/kurti-junior-monochrome-muslin/button_fastening_back.jpg",
