@@ -346,7 +346,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+      "hero_flatlay": "/assets/products/mandarin-cotton-everyday-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-mandarin-white/brass_hanger_studio.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-mandarin-white/pearl_button_placket_macro.jpg",
       "back_view": "/assets/products/men/shirt-mandarin-white/pleated_yoke_back.jpg",
@@ -570,7 +570,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+      "hero_flatlay": "/assets/products/atelier-linen-overshirt-hd.jpg",
       "hanging_view": "/assets/products/men/overshirt-atelier-linen-olive/natural_oak_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/overshirt-atelier-linen-olive/bellow_pocket_texture_macro.jpg",
       "back_view": "/assets/products/men/overshirt-atelier-linen-olive/straight_yoke_back.jpg",
@@ -1006,7 +1006,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+      "hero_flatlay": "/assets/products/pleated-bib-tuxedo-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-pleated-bib-tuxedo/tuxedo_stand_hanger.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-pleated-bib-tuxedo/micro_pintuck_bib_macro.jpg",
       "back_view": "/assets/products/men/shirt-pleated-bib-tuxedo/french_cuff_back.jpg",
@@ -1265,7 +1265,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "In Stock — Dhaka Atelier",
     "images": {
-      "hero_flatlay": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+      "hero_flatlay": "/assets/products/band-collar-indigo-khadi-shirt-hd.jpg",
       "hanging_view": "/assets/products/men/shirt-indigo-khadi-bandcollar/rustic_peg_hang.jpg",
       "fabric_macro_detail": "/assets/products/men/shirt-indigo-khadi-bandcollar/indigo_slub_bonebutton_macro.jpg",
       "back_view": "/assets/products/men/shirt-indigo-khadi-bandcollar/reinforced_yoke_back.jpg",

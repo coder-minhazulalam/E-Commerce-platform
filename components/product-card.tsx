@@ -61,12 +61,12 @@ export const PRODUCT_IMAGE_MAP: Record<string, string> = {
   "OOT-LHN-037": "/assets/products/botanical-jamdani-lehenga-hd.jpg",
 
   // Shirts (Men)
-  "OOT-SHT-007": "/assets/products/mandarin-cotton-shirt-hd.jpg",
-  "OOT-SHT-012": "/assets/products/mandarin-cotton-shirt-hd.jpg",
-  "OOT-SHT-022": "/assets/products/mandarin-cotton-shirt-hd.jpg",
-  "OOT-SHT-028": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-007": "/assets/products/mandarin-cotton-everyday-shirt-hd.jpg",
+  "OOT-SHT-012": "/assets/products/atelier-linen-overshirt-hd.jpg",
+  "OOT-SHT-022": "/assets/products/pleated-bib-tuxedo-shirt-hd.jpg",
+  "OOT-SHT-028": "/assets/products/band-collar-indigo-khadi-shirt-hd.jpg",
   "OOT-SHT-041": "/assets/products/mandarin-cotton-shirt-hd.jpg",
-  "OOT-SHT-044": "/assets/products/mandarin-cotton-shirt-hd.jpg",
+  "OOT-SHT-044": "/assets/products/atelier-linen-overshirt-hd.jpg",
 
   // Pants & Trousers (Men)
   "OOT-PNT-008": "/assets/products/tailored-gurkha-trousers-hd.jpg",
