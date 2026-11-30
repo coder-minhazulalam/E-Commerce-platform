@@ -1399,7 +1399,7 @@ export const OOTFY_PRODUCTS: OotfyProduct[] = [
     ],
     "stock_status": "Limited Release — 2 Pieces",
     "images": {
-      "hero_flatlay": "/assets/products/crimson-khadi-saree.webp",
+      "hero_flatlay": "/assets/products/crimson-khadi-saree.jpg",
       "hanging_view": "/assets/products/women/saree-khadi-jamdani-crimson/heritage_arch_drape.jpg",
       "fabric_macro_detail": "/assets/products/women/saree-khadi-jamdani-crimson/gold_paisley_weft_macro.jpg",
       "back_view": "/assets/products/women/saree-khadi-jamdani-crimson/unstitched_blouse_back.jpg",

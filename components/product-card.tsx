@@ -34,7 +34,7 @@ export const PRODUCT_IMAGE_MAP: Record<string, string> = {
   "OOT-SAR-009": "/assets/eid/eid-folded-silks.jpg",
   "OOT-SAR-021": "/assets/products/jamdani-saree-clean.jpg",
   "OOT-SAR-026": "/assets/eid/eid-folded-silks.jpg",
-  "OOT-SAR-031": "/assets/products/crimson-khadi-saree.webp",
+  "OOT-SAR-031": "/assets/products/crimson-khadi-saree.jpg",
   "OOT-SAR-034": "/assets/eid/eid-folded-silks.jpg",
   "OOT-SAR-038": "/assets/products/jamdani-saree-clean.jpg",
 

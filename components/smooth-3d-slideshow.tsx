@@ -48,7 +48,7 @@ export interface Smooth3DSlideshowProps {
 export const DEFAULT_DRESS_SLIDES: Slide[] = [
   {
     image: {
-      src: "/assets/hero/hero-banner-master.jpg",
+      src: "/assets/products/ivory-panjabi-embroidered.jpg",
       alt: "Embroidered Ivory Panjabi",
     },
     title: "Embroidered Ivory Panjabi\nHandloom Cotton-Silk · Atelier 01",
@@ -69,24 +69,31 @@ export const DEFAULT_DRESS_SLIDES: Slide[] = [
   },
   {
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCoFHKrK_pzA3MAoy-T41foeGmDQxJ0Wzcvk68JSpVpPJUty7qH4nx0IJNuFFjnKMHMiMIAj2Tr2EEv1p_AlVi5BQdKmUq2X_s_MA93FcfeqLhoiAuLsTu4NZypKr3W3iSvlftVfCEVpAV3JilELtV5jpN7qPlAHKbYJbXV9tsTf8AEvJyeIilVwSj3dV5Sf-rmKRzrYePi7PCtsrj2-xIHmGw4MF3WILCYvms8xyM=s0",
-      alt: "Tailored Olive Linen Blazer",
+      src: "/assets/products/midnight-double-breasted-blazer.jpg",
+      alt: "Midnight Double-Breasted Wool Blazer",
     },
-    title: "Tailored Olive Blazer\nBelgian Flax Linen · Modern Silhouette",
+    title: "Midnight Wool Blazer\nBespoke Double-Breasted Atelier Tailoring",
   },
   {
     image: {
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBaHEhrOg3rqjVYFyAaT_FhKLFkCkrCMOZOGzHAgOQabQL6MjrKy9tH16rH4EI7wi6b2dORwohONtNL_fOwNRd25jXY5bHVv2cYlP_PQA3_v573jK1EuaEWCvAFmgFPT0nM-S3OH4CF8Q3PKAq0x0X2BkKhlC-n2e1OkeUnn3NXr4ik6CnPtcsIe5JVCorVtqXe70WtHKYZouQx1Wpc8sxj702NGJNsORjJ9LEaDPY=s0",
-      alt: "Raw Silk Three-Piece Ensemble",
+      src: "/assets/products/tangail-cotton-suit.png",
+      alt: "Classic Tangail Cotton Salwar Kameez",
     },
-    title: "Raw Silk Three-Piece\nPure Rajshahi Silk Ensemble",
+    title: "Tangail Cotton Salwar Kameez\nHandblock Heritage Craft Edit",
   },
   {
     image: {
-      src: "/assets/eid/eid-folded-silks.jpg",
-      alt: "Antique Gold Tissue Saree",
+      src: "/assets/products/botanical-jamdani-lehenga.jpg",
+      alt: "Botanical Jamdani Weave Lehenga",
     },
-    title: "Antique Gold Tissue Saree\nHandwoven Gold Zari Weave",
+    title: "Botanical Jamdani Lehenga\nHeritage Zari & Emerald Silk Weave",
+  },
+  {
+    image: {
+      src: "/assets/products/obsidian-black-panjabi.jpg",
+      alt: "Obsidian Black Minimal Panjabi",
+    },
+    title: "Obsidian Black Panjabi\nPure Cotton Minimalist Scalloped Silhouette",
   },
 ];
 
