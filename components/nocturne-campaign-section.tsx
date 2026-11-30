@@ -60,85 +60,115 @@ export function NocturneCampaignSection({ onNotify }: NocturneCampaignSectionPro
       }
     `;
 
-    // Fragment Shader (তরল এমারেল্ড সিল্ক ও সোনালি জারি শিমার)
+    // Fragment Shader (রিয়েলিস্টিক ড্র্যাপড এমারেল্ড সিল্ক ও অ্যাটেলিয়ার স্টুডিও লাইটিং)
     const fsSource = `
       precision highp float;
       uniform float u_time;
       uniform vec2 u_resolution;
       uniform vec2 u_mouse;
 
-      // Simplex Noise ক্যালকুলেশন হেল্পার
-      vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-      vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-      vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
-
-      float snoise(vec2 v) {
-        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-        vec2 i  = floor(v + dot(v, C.yy));
-        vec2 x0 = v - i + dot(i, C.xx);
-        vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-        vec4 x12 = x0.xyxy + C.xxzz;
-        x12.xy -= i1;
-        i = mod289(i);
-        vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-        vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
-        m = m * m;
-        m = m * m;
-        vec3 x = 2.0 * fract(p * C.www) - 1.0;
-        vec3 h = abs(x) - 0.5;
-        vec3 ox = floor(x + 0.5);
-        vec3 a0 = x - ox;
-        m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
-        vec3 g;
-        g.x  = a0.x * x0.x + h.x * x0.y;
-        g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-        return 130.0 * dot(m, g);
-      }
-
       void main() {
         vec2 uv = gl_FragCoord.xy / u_resolution.xy;
         vec2 mouse = u_mouse / u_resolution;
 
-        // OOTFY লাক্সারি কালার প্যালেট
-        vec3 darkBase     = vec3(0.047, 0.090, 0.071); // গভীর ব্ল্যাক-এমারেল্ড (#0c1712)
-        vec3 deepEmerald  = vec3(0.078, 0.145, 0.114); // রয়্যাল এমারেল্ড (#14251d)
-        vec3 richPine     = vec3(0.125, 0.220, 0.176); // ফরেস্ট গ্রিন (#20382d)
-        vec3 antiqueGold  = vec3(0.722, 0.592, 0.345); // অ্যান্টিক গোল্ড জারি (#b89758)
-        vec3 subtleLuster = vec3(0.850, 0.750, 0.520); // সিল্ক স্পেকুলার লাস্টার
+        // টাইম স্কেল - ধীর, শান্ত ও রেশমি মোশন
+        float t = u_time * 0.16;
 
-        float t = u_time * 0.15;
+        // অ্যাসপেক্ট রেশিও অ্যাডজাস্টমেন্ট
+        float aspect = u_resolution.x / u_resolution.y;
+        vec2 st = vec2(uv.x * aspect, uv.y);
 
-        // মাউস ট্র্যাকিং ইন্টারঅ্যাকশন
-        vec2 mDelta = (uv - mouse) * 0.2;
-        vec2 p = uv * 2.5 + mDelta;
+        // ১. প্রাকৃতিকভাবে নেমে আসা খাঁটি হ্যান্ডলুম সিল্কের ড্র্যাপারি ও ভাঁজ (Cascading Silk Folds)
+        // প্রাথমিক দীর্ঘ উল্লম্ব ভাঁজ (Vertical Drapery Folds)
+        float w1 = st.x * 2.6 + sin(st.y * 1.8 + t * 0.22) * 0.65 + t * 0.08;
+        float fold1 = sin(w1);
+        float dw1_dx = 2.6;
+        float dw1_dy = cos(st.y * 1.8 + t * 0.22) * 1.8 * 0.65;
 
-        // হ্যান্ডলুম সিল্কের তরল ঢেউ (Flowing Fabric Noise)
-        float n1 = snoise(p + vec2(t * 0.3, t * 0.15));
-        float n2 = snoise(p * 2.0 - vec2(t * 0.2, n1 * 0.6));
-        float n3 = snoise(p * 3.5 + vec2(n2 * 0.4, t * 0.1));
+        // গৌণ কাপড়ের টান ও কার্ভ (Secondary Textile Tension)
+        float w2 = st.x * 4.8 - st.y * 0.85 + fold1 * 0.65 - t * 0.12;
+        float fold2 = cos(w2);
+        float dw2_dx = 4.8 + cos(w1) * dw1_dx * 0.65;
+        float dw2_dy = -0.85 + cos(w1) * dw1_dy * 0.65;
 
-        // সিল্ক থ্রেড কার্ভেচার ও ওয়েভ
-        float silkWave  = sin(uv.y * 12.0 + n1 * 3.0 + t * 0.8) * 0.5 + 0.5;
-        float silkWave2 = cos(uv.x * 10.0 + n2 * 2.5 - t * 0.5) * 0.5 + 0.5;
+        // মৃদু অর্গানিক ফ্লো (Gentle Ambient Breeze)
+        float w3 = st.x * 1.5 + st.y * 0.7 + t * 0.06;
+        float fold3 = sin(w3);
+        float dw3_dx = 1.5;
+        float dw3_dy = 0.7;
 
-        // বেস এমারেল্ড গ্র্যাডিয়েন্ট ব্লেন্ড
-        vec3 col = mix(darkBase, deepEmerald, uv.y * 0.8 + 0.2);
-        col = mix(col, richPine, clamp(n1 * 0.5 + 0.5, 0.0, 1.0) * 0.7);
+        // ভাঁজের উচ্চতা ও সঠিক অ্যানালিটিকাল সারফেস গ্রেডিয়েন্ট (Surface Normal)
+        float height = fold1 * 0.55 + fold2 * 0.22 + fold3 * 0.28;
+        float dhdx = (cos(w1) * dw1_dx * 0.55 - sin(w2) * dw2_dx * 0.22 + cos(w3) * dw3_dx * 0.28) * aspect;
+        float dhdy = (cos(w1) * dw1_dy * 0.55 - sin(w2) * dw2_dy * 0.22 + cos(w3) * dw3_dy * 0.28);
 
-        // গোল্ডেন জারি সুতোর মৃদু শিমার এফেক্ট (Zari Thread Shimmer)
-        float zariShimmer = pow(clamp(n2 * n3 * 1.5 + silkWave * 0.4, 0.0, 1.0), 4.5);
-        col += antiqueGold * zariShimmer * 0.65;
+        // সিল্ক কাপড়ের ৩ডি সারফেস নরমাল
+        vec3 normal = normalize(vec3(-dhdx * 0.42, -dhdy * 0.22, 1.0));
 
-        // সিল্ক টেক্সটাইলের স্পেকুলার হাইলাইট
-        float highlight = pow(clamp(silkWave * silkWave2 + n3 * 0.2, 0.0, 1.0), 6.0);
-        col += subtleLuster * highlight * 0.4;
+        // ২. স্টুডিও লাইটিং: সফট কি-লাইট এবং মাউস ইন্টারঅ্যাকশন
+        vec3 lightPos = vec3((mouse.x - 0.5) * 1.3 - 0.2, (mouse.y - 0.5) * 0.9 + 0.6, 1.4);
+        vec3 lightDir = normalize(lightPos - vec3(uv.x - 0.5, uv.y - 0.5, 0.0));
+        vec3 viewDir = vec3(0.0, 0.0, 1.0);
+        vec3 halfVec = normalize(lightDir + viewDir);
 
-        // চারপাশে সফট ভিনিয়েট (Soft Vignette)
-        vec2 d = uv - vec2(0.5);
-        float vignette = 1.0 - dot(d, d) * 0.6;
-        col *= vignette;
+        // কাপড়ের সফট ডিফিউজ লাইটিং (Half-Lambert)
+        float NdotL = clamp(dot(normal, lightDir), 0.0, 1.0);
+        float clothDiffuse = pow(NdotL * 0.55 + 0.45, 1.35);
 
-        gl_FragColor = vec4(col, 0.95);
+        // ৩. সিল্ক ভেলভেট গ্রেজিং শীন (Fresnel Edge Sheen on Folds)
+        float NdotV = clamp(dot(normal, viewDir), 0.0, 1.0);
+        float grazingSheen = pow(1.0 - NdotV, 2.6) * (NdotL * 0.6 + 0.4);
+
+        // ৪. ২৪ ক্যারেট অ্যান্টিক জারি সুতোর মৃদু রিফ্লেকশন (Zari Thread Glint)
+        float NdotH = clamp(dot(normal, halfVec), 0.0, 1.0);
+        float zariGlint = pow(NdotH, 26.0) * NdotL;
+
+        // ৫. হ্যান্ডলুম জামদানি মাইক্রো-বুনন গ্রেইন (Warp & Weft Tactile Grain)
+        float yarnX = cos(gl_FragCoord.x * 1.1);
+        float yarnY = cos(gl_FragCoord.y * 1.1);
+        float weaveGrain = (yarnX * yarnY) * 0.026;
+
+        // ওটফি রয়েল বেঙ্গল এমারেল্ড লাক্সারি প্যালেট
+        vec3 shadowCol   = vec3(0.024, 0.052, 0.038); // #060d0a - ডিপেস্ট শ্যাডো
+        vec3 emeraldMid  = vec3(0.058, 0.125, 0.092); // #0f2017 - রয়েল এমারেল্ড সিল্ক বডি
+        vec3 emeraldLust = vec3(0.098, 0.196, 0.145); // #193225 - সিল্কের ক্রেস্ট লাইট
+        vec3 antiqueGold = vec3(0.820, 0.680, 0.380); // #d1ad61 - ২৪ ক্যারেট জারি শিমার
+        vec3 silkSheen   = vec3(0.720, 0.810, 0.700); // ফাইবার লাস্টার
+
+        // রিয়েলিস্টিক ফ্যাব্রিক ব্লেন্ডিং
+        vec3 col = mix(shadowCol, emeraldMid, clothDiffuse);
+        col = mix(col, emeraldLust, clamp(height * 0.5 + 0.5, 0.0, 1.0) * 0.55);
+
+        // সফট সিল্ক শীন যোগ
+        col += silkSheen * grazingSheen * 0.26;
+
+        // ভাঁজের চূড়ায় খাঁটি অ্যান্টিক গোল্ড জারি স্পার্কল
+        col += antiqueGold * zariGlint * 0.38;
+
+        // স্পর্শযোগ্য হ্যান্ডলুম টেক্সটাইল গ্রেইন
+        col += vec3(weaveGrain);
+
+        // ৬. বায়ুমণ্ডলীয় ভাসমান সোনালি জারি ডাস্ট পার্টিক্যালস (Floating Atelier Motes)
+        float dust = 0.0;
+        for (int i = 0; i < 6; i++) {
+          float fi = float(i);
+          vec2 pPos = vec2(
+            fract(sin(fi * 78.233 + 1.2) * 43758.5453 + t * 0.02 + sin(t * 0.08 + fi) * 0.04),
+            fract(cos(fi * 45.197 + 2.8) * 23421.6312 + t * 0.035 * (0.8 + fi * 0.1))
+          );
+          float dist = length(uv - pPos);
+          float pSize = 0.0032 + sin(t * 0.7 + fi * 2.0) * 0.0008;
+          float pGlow = smoothstep(pSize * 4.0, pSize * 0.2, dist);
+          dust += pGlow * (0.32 + sin(t * 1.4 + fi) * 0.14);
+        }
+        col += antiqueGold * dust * 0.65;
+
+        // ৭. সফট সিনেমাটিক ভিনিয়েট (Cinematic Vignette)
+        vec2 centerDist = (uv - vec2(0.5, 0.5));
+        float vignette = 1.0 - dot(centerDist, centerDist) * 0.72;
+        col *= clamp(vignette, 0.0, 1.0);
+
+        gl_FragColor = vec4(col, 0.98);
       }
     `;
 
@@ -190,8 +220,9 @@ export function NocturneCampaignSection({ onNotify }: NocturneCampaignSectionPro
     const uRes = gl.getUniformLocation(prog, "u_resolution");
     const uMouse = gl.getUniformLocation(prog, "u_mouse");
 
-    // Mouse movement tracking
-    const mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+    // Mouse movement tracking with smooth physical lerp
+    const targetMouse = { x: canvas.width / 2, y: canvas.height / 2 };
+    const currentMouse = { x: canvas.width / 2, y: canvas.height / 2 };
 
     const handleMouseMove = (event: MouseEvent) => {
       if (!canvas) return;
@@ -199,8 +230,8 @@ export function NocturneCampaignSection({ onNotify }: NocturneCampaignSectionPro
       if (rect.width && rect.height) {
         const nx = (event.clientX - rect.left) / rect.width;
         const ny = 1.0 - (event.clientY - rect.top) / rect.height;
-        mouse.x = nx * canvas.width;
-        mouse.y = ny * canvas.height;
+        targetMouse.x = nx * canvas.width;
+        targetMouse.y = ny * canvas.height;
       }
     };
 
@@ -211,10 +242,14 @@ export function NocturneCampaignSection({ onNotify }: NocturneCampaignSectionPro
       if (isDestroyed || !gl || !canvas) return;
       if (!resizeObserver) syncSize();
 
+      // Smooth studio light gliding
+      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.045;
+      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.045;
+
       gl.viewport(0, 0, canvas.width, canvas.height);
       if (uTime) gl.uniform1f(uTime, time * 0.001);
       if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
-      if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+      if (uMouse) gl.uniform2f(uMouse, currentMouse.x, currentMouse.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       animationFrameId = requestAnimationFrame(render);
