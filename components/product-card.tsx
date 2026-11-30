@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Heart, ShoppingBag, Eye, Tag } from "lucide-react";
 import { type OotfyProduct, formatPriceBDT } from "../lib/products";
+import { useWishlist } from "../lib/wishlist-context";
 
 interface ProductCardProps {
   product: OotfyProduct;
@@ -90,9 +91,12 @@ export function ProductCard({
   product,
   onQuickAdd,
   onToggleWishlist,
-  isWishlisted = false,
+  isWishlisted: propIsWishlisted,
   showPrice = false,
 }: ProductCardProps) {
+  const { toggleWishlist: contextToggleWishlist, isWishlisted: contextIsWishlisted } = useWishlist();
+  const isWishlisted =
+    propIsWishlisted !== undefined ? propIsWishlisted : contextIsWishlisted(product.id);
   const [popping, setPopping] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [currentImgSrc, setCurrentImgSrc] = useState(
@@ -114,7 +118,11 @@ export function ProductCard({
     e.stopPropagation();
     setPopping(true);
     setTimeout(() => setPopping(false), 400);
-    onToggleWishlist?.(product);
+    if (onToggleWishlist) {
+      onToggleWishlist(product);
+    } else {
+      contextToggleWishlist(product);
+    }
   };
 
   const discountPercent =

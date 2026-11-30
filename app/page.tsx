@@ -13,10 +13,11 @@ import { BrandPhilosophySection } from "../components/brand-philosophy-section";
 import { ReviewsNewsletterSection } from "../components/reviews-newsletter-section";
 import { SiteFooter } from "../components/site-footer";
 import { ToastNotification } from "../components/toast-notification";
+import { useWishlist } from "../lib/wishlist-context";
 
 export default function HomePage() {
   const [products, setProducts] = useState<OotfyProduct[]>(OOTFY_PRODUCTS);
-  const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
+  const { wishlistIds, toggleWishlist } = useWishlist();
   const [cartCount, setCartCount] = useState(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -44,17 +45,13 @@ export default function HomePage() {
   };
 
   const handleToggleWishlist = (product: OotfyProduct) => {
-    setWishlistIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(product.id)) {
-        next.delete(product.id);
-        setToastMessage(`Removed ${product.name} from atelier wishlist`);
-      } else {
-        next.add(product.id);
-        setToastMessage(`Saved ${product.name} to atelier wishlist`);
-      }
-      return next;
-    });
+    const wasWishlisted = wishlistIds.has(product.id);
+    toggleWishlist(product);
+    setToastMessage(
+      wasWishlisted
+        ? `Removed ${product.name} from atelier wishlist`
+        : `Saved ${product.name} to atelier wishlist`
+    );
   };
 
   const handleLaunchTryOn = () => {

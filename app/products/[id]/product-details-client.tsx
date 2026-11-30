@@ -30,6 +30,7 @@ import { VirtualTryonStudio } from "../../../components/virtual-tryon-studio";
 import { useRealtimeInventory } from "../../../lib/use-realtime-inventory";
 import { useCart } from "../../../lib/cart-context";
 import { useAuth } from "../../../lib/auth-context";
+import { useWishlist } from "../../../lib/wishlist-context";
 import { useRouter } from "next/navigation";
 
 interface ProductDetailsClientProps {
@@ -194,7 +195,8 @@ export function ProductDetailsClient({
     activeProduct.sizes?.[0] || "Standard"
   );
   const [quantity, setQuantity] = useState(1);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const { isWishlisted: checkIsWishlisted, toggleWishlist, totalCount: wishlistTotalCount } = useWishlist();
+  const isWishlisted = checkIsWishlisted(activeProduct.id);
   const [cartCount, setCartCount] = useState(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -235,12 +237,13 @@ export function ProductDetailsClient({
     }, 350);
   };
 
-  const handleToggleWishlist = () => {
-    setIsWishlisted((prev) => !prev);
+  const handleToggleWishlist = (target: OotfyProduct = activeProduct) => {
+    const was = checkIsWishlisted(target.id);
+    toggleWishlist(target);
     setToastMessage(
-      !isWishlisted
-        ? `Saved ${activeProduct.name} to atelier wishlist`
-        : `Removed ${activeProduct.name} from atelier wishlist`
+      !was
+        ? `Saved ${target.name} to atelier wishlist`
+        : `Removed ${target.name} from atelier wishlist`
     );
   };
 
@@ -266,7 +269,7 @@ export function ProductDetailsClient({
 
       {/* 1. Sticky Nav Header */}
       <SiteHeader
-        wishlistCount={isWishlisted ? 1 : 0}
+        wishlistCount={wishlistTotalCount}
         cartCount={cartCount}
         onOpenSearch={() => setToastMessage("Search functionality opening...")}
       />
@@ -599,7 +602,7 @@ export function ProductDetailsClient({
                     <button
                       type="button"
                       aria-label="Wishlist"
-                      onClick={handleToggleWishlist}
+                      onClick={() => handleToggleWishlist(activeProduct)}
                       className={`w-12 h-12 border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
                         isWishlisted
                           ? "border-[#755a21] bg-[#755a21]/10 text-[#755a21]"
@@ -767,7 +770,7 @@ export function ProductDetailsClient({
                         setToastMessage(`Added ${item.name} to bag`);
                       }}
                       onToggleWishlist={(item) => {
-                        setToastMessage(`Toggled ${item.name} in wishlist`);
+                        handleToggleWishlist(item);
                       }}
                     />
                   ))}

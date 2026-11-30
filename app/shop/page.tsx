@@ -10,6 +10,7 @@ import { ProductCard } from "../../components/product-card";
 import { SiteFooter } from "../../components/site-footer";
 import { ToastNotification } from "../../components/toast-notification";
 import { useCart } from "../../lib/cart-context";
+import { useWishlist } from "../../lib/wishlist-context";
 
 const COLLECTIONS = [
   "All Collections",
@@ -21,12 +22,12 @@ const COLLECTIONS = [
 
 export default function ShopPage() {
   const { addItem, totalCount } = useCart();
+  const { wishlistIds, toggleWishlist } = useWishlist();
   const [activeCategory, setActiveCategory] = useState("all");
   const [activeGender, setActiveGender] = useState<"All" | "Men" | "Women" | "Kids">("All");
   const [activeCollection, setActiveCollection] = useState<string>("All Collections");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc" | "name-asc">("featured");
-  const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set());
   const [cartCount, setCartCount] = useState(1);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -92,17 +93,13 @@ export default function ShopPage() {
   };
 
   const handleToggleWishlist = (product: OotfyProduct) => {
-    setWishlistIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(product.id)) {
-        next.delete(product.id);
-        setToastMessage(`Removed ${product.name} from atelier wishlist`);
-      } else {
-        next.add(product.id);
-        setToastMessage(`Saved ${product.name} to atelier wishlist`);
-      }
-      return next;
-    });
+    const wasWishlisted = wishlistIds.has(product.id);
+    toggleWishlist(product);
+    setToastMessage(
+      wasWishlisted
+        ? `Removed ${product.name} from atelier wishlist`
+        : `Saved ${product.name} to atelier wishlist`
+    );
   };
 
   const resetAllFilters = () => {

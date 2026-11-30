@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, Heart, ShoppingBag, User, LogOut } from "lucide-react";
 import { useCart } from "../lib/cart-context";
 import { useAuth } from "../lib/auth-context";
+import { useWishlist } from "../lib/wishlist-context";
 import { SearchModal } from "./search-modal";
 
 interface SiteHeaderProps {
@@ -14,19 +15,22 @@ interface SiteHeaderProps {
   cartCount?: number;
   onOpenSearch?: () => void;
   onOpenBag?: () => void;
+  onOpenWishlist?: () => void;
 }
 
 export function SiteHeader({
-  wishlistCount = 0,
+  wishlistCount: propWishlistCount,
   cartCount: propCartCount,
   onOpenSearch,
   onOpenBag,
+  onOpenWishlist,
 }: SiteHeaderProps) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { totalCount, openBag } = useCart();
+  const { totalCount: wishlistTotalCount, openWishlist } = useWishlist();
   const { isAuthenticated, user, openAuthModal, logout } = useAuth();
 
   const handleLogout = () => {
@@ -41,6 +45,10 @@ export function SiteHeader({
   };
 
   const effectiveCartCount = propCartCount !== undefined ? propCartCount : totalCount;
+  const effectiveWishlistCount =
+    propWishlistCount !== undefined && propWishlistCount > 0
+      ? propWishlistCount
+      : wishlistTotalCount;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,6 +70,14 @@ export function SiteHeader({
       onOpenBag();
     } else {
       openBag();
+    }
+  };
+
+  const handleWishlistClick = () => {
+    if (onOpenWishlist) {
+      onOpenWishlist();
+    } else {
+      openWishlist();
     }
   };
 
@@ -163,18 +179,19 @@ export function SiteHeader({
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       aria-label="Wishlist"
+                      onClick={handleWishlistClick}
                       className="text-[#434844] hover:text-[#1c1c19] flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
                       type="button"
                     >
-                      <Heart className="w-5 h-5" />
-                      {wishlistCount > 0 && (
+                      <Heart className={`w-5 h-5 ${effectiveWishlistCount > 0 ? "fill-[#755a21]/20 text-[#755a21]" : ""}`} />
+                      {effectiveWishlistCount > 0 && (
                         <motion.span
-                          key={wishlistCount}
+                          key={effectiveWishlistCount}
                           initial={{ scale: 0.6 }}
                           animate={{ scale: 1 }}
                           className="absolute -top-1 -right-1 w-4 h-4 bg-[#755a21] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm"
                         >
-                          {wishlistCount}
+                          {effectiveWishlistCount}
                         </motion.span>
                       )}
                     </motion.button>
