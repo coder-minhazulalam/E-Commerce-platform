@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useCart, type CheckoutDetails, type PlacedOrder } from "../../lib/cart-context";
+import { useAuth } from "../../lib/auth-context";
 import { formatPriceBDT } from "../../lib/products";
 import { SiteHeader } from "../../components/site-header";
 import { SiteFooter } from "../../components/site-footer";
@@ -26,6 +27,7 @@ import { PRODUCT_IMAGE_MAP } from "../../components/product-card";
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { user, isAuthenticated, openAuthModal } = useAuth();
   const {
     items,
     subtotal,
@@ -51,6 +53,17 @@ export default function CheckoutPage() {
     bespokeTailoringNotes: "",
     paymentMethod: "cod",
   });
+
+  // Pre-populate user details if authenticated
+  React.useEffect(() => {
+    if (user) {
+      setFormData((prev) => ({
+        ...prev,
+        fullName: prev.fullName || user.fullName || "",
+        email: prev.email || user.email || "",
+      }));
+    }
+  }, [user]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -114,6 +127,47 @@ export default function CheckoutPage() {
     clearCart();
     router.push(`/checkout/confirmation?orderId=${orderId}`);
   };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="w-full min-h-screen bg-[#fcf9f4] text-[#1c1c19] flex flex-col font-sans selection:bg-[#fed892] selection:text-[#785d24]">
+        <SiteHeader />
+        <main className="w-full flex-1 pt-32 pb-20 flex items-center justify-center px-4">
+          <div className="max-w-md w-full bg-[#f6f3ee] border border-[#c3c8c2]/70 shadow-2xl p-8 sm:p-10 text-center animate-fadeIn">
+            <div className="w-14 h-14 rounded-full bg-[#243329] text-[#fed892] flex items-center justify-center mx-auto mb-4 shadow">
+              <Lock className="w-6 h-6" />
+            </div>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#755a21] font-semibold block mb-1">
+              OOTFY ATELIER CHECKOUT ACCESS
+            </span>
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#1c1c19] tracking-tight mb-2">
+              Patron Sign-In Required
+            </h1>
+            <p className="text-xs text-[#5a605b] leading-relaxed mb-6">
+              Please sign in or register to proceed with white-glove courier packaging, delivery address specification, and atelier dispatch.
+            </p>
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={() => openAuthModal("Sign in or register to complete your Atelier checkout")}
+                className="w-full py-3.5 bg-[#243329] hover:bg-[#1a261e] text-white text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow"
+              >
+                <span>Sign In as Atelier Patron</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <Link
+                href="/shop"
+                className="w-full py-3 bg-white hover:bg-[#ebe8e3] text-[#434844] text-xs uppercase tracking-widest font-medium flex items-center justify-center transition-all border border-[#c3c8c2]/50 block"
+              >
+                Return to Atelier Catalog
+              </Link>
+            </div>
+          </div>
+        </main>
+        <SiteFooter />
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

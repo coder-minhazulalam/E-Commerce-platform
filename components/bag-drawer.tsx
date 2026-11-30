@@ -3,13 +3,17 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { useCart } from "../lib/cart-context";
+import { useAuth } from "../lib/auth-context";
 import { formatPriceBDT } from "../lib/products";
 import { PRODUCT_IMAGE_MAP } from "./product-card";
 
 export function BagDrawer() {
+  const router = useRouter();
+  const { isAuthenticated, openAuthModal } = useAuth();
   const {
     items,
     isBagOpen,
@@ -227,14 +231,21 @@ export function BagDrawer() {
                     <span>100% Handloom Authenticity Guaranteed</span>
                   </div>
 
-                  <Link
-                    href="/checkout"
-                    onClick={closeBag}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeBag();
+                      if (!isAuthenticated) {
+                        openAuthModal("Sign in or register to complete your Atelier checkout");
+                      } else {
+                        router.push("/checkout");
+                      }
+                    }}
                     className="w-full py-3.5 bg-[#243329] hover:bg-[#1a261e] text-white text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm group"
                   >
                     <span>Proceed to Checkout</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                  </button>
                 </div>
               )}
             </motion.div>

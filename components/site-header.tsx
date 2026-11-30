@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Heart, ShoppingBag, User, LogOut } from "lucide-react";
 import { useCart } from "../lib/cart-context";
@@ -23,10 +23,22 @@ export function SiteHeader({
   onOpenBag,
 }: SiteHeaderProps) {
   const pathname = usePathname() || "/";
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { totalCount, openBag } = useCart();
   const { isAuthenticated, user, openAuthModal, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    if (
+      pathname.startsWith("/checkout") ||
+      pathname.startsWith("/account") ||
+      pathname.startsWith("/admin")
+    ) {
+      router.push("/");
+    }
+  };
 
   const effectiveCartCount = propCartCount !== undefined ? propCartCount : totalCount;
 
@@ -210,7 +222,7 @@ export function SiteHeader({
                       </Link>
                       <button
                         type="button"
-                        onClick={logout}
+                        onClick={handleLogout}
                         aria-label="Log Out"
                         title="Log Out"
                         className="p-1.5 text-[#737873] hover:text-red-700 transition-colors cursor-pointer"
