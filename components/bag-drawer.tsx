@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, ShoppingBag } from "lucide-react";
 import { useCart } from "../lib/cart-context";
 import { useAuth } from "../lib/auth-context";
 import { formatPriceBDT } from "../lib/products";
@@ -94,7 +94,7 @@ export function BagDrawer() {
                     className="py-20 text-center flex flex-col items-center"
                   >
                     <div className="w-14 h-14 rounded-full bg-[#f6f3ee] border border-[#c3c8c2]/60 flex items-center justify-center mb-4">
-                      <Sparkles className="w-6 h-6 text-[#755a21]" />
+                      <ShoppingBag className="w-6 h-6 text-[#755a21]" />
                     </div>
                     <p className="font-serif text-xl text-[#1c1c19]">Your bag is empty</p>
                     <p className="text-xs text-[#737873] mt-2 max-w-xs leading-relaxed">

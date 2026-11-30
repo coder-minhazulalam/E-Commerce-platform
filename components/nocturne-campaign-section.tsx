@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Check, Sparkles, Eye, Compass } from "lucide-react";
+import { Check, Eye, Compass } from "lucide-react";
 
 interface NocturneCampaignSectionProps {
   onNotify?: (msg: string) => void;
@@ -323,7 +323,7 @@ export function NocturneCampaignSection({ onNotify }: NocturneCampaignSectionPro
                 }
                 className="w-full sm:w-auto px-7 py-3.5 bg-white/5 hover:bg-white/10 border border-white/30 text-white text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 backdrop-blur-sm flex items-center justify-center gap-2.5 cursor-pointer active:scale-95"
               >
-                <Sparkles className="w-4 h-4 text-[#d4af37]" />
+                <Compass className="w-4 h-4 text-[#d4af37]" />
                 <span>Experience in 360° / Try-On</span>
               </button>
             </div>

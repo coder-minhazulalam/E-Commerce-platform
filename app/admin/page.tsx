@@ -25,7 +25,6 @@ import {
   Filter,
   Truck,
   Users,
-  Sparkles,
   ArrowUpRight,
 } from "lucide-react";
 import { useAuth, ADMIN_CONFIG } from "../../lib/auth-context";
@@ -421,7 +420,7 @@ export default function AdminConsolePage() {
               <div className="bg-[#142018] border border-white/10 p-5 rounded-lg shadow-sm">
                 <div className="flex items-center justify-between text-[#a2aca3] text-xs mb-3">
                   <span>Average Order Value</span>
-                  <Sparkles className="w-4 h-4 text-[#fed892]" />
+                  <ShieldCheck className="w-4 h-4 text-[#fed892]" />
                 </div>
                 <div className="font-serif text-2xl sm:text-3xl font-semibold text-white">৳12,600</div>
                 <p className="text-[11px] text-[#737873] mt-2">High-margin bespoke pieces</p>

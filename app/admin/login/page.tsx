@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { KeyRound, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, Lock, Sparkles, AlertCircle } from "lucide-react";
+import { KeyRound, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, Lock, AlertCircle } from "lucide-react";
 import { useAuth, ADMIN_CONFIG } from "../../../lib/auth-context";
 
 export default function AdminLoginPage() {

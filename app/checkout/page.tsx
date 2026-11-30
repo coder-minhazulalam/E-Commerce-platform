@@ -16,7 +16,7 @@ import {
   ArrowLeft,
   Building2,
   Smartphone,
-  Sparkles,
+  ShoppingBag,
 } from "lucide-react";
 import { useCart, type CheckoutDetails, type PlacedOrder } from "../../lib/cart-context";
 import { useAuth } from "../../lib/auth-context";
@@ -175,7 +175,7 @@ export default function CheckoutPage() {
         <SiteHeader />
         <main className="w-full flex-1 pt-36 pb-20 flex flex-col items-center justify-center px-6">
           <div className="w-16 h-16 rounded-full bg-[#f6f3ee] border border-[#c3c8c2]/60 flex items-center justify-center mb-6">
-            <Sparkles className="w-7 h-7 text-[#755a21]" />
+            <ShoppingBag className="w-7 h-7 text-[#755a21]" />
           </div>
           <h1 className="font-serif text-3xl text-[#1c1c19] text-center tracking-tight">
             Your Atelier Bag is Empty

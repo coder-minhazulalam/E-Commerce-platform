@@ -4,7 +4,6 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Sparkles,
   ShoppingBag,
   RotateCcw,
   ArrowLeft,
@@ -521,7 +520,7 @@ export function VirtualTryonStudio({
               onClick={() => setIsDrawerOpen(true)}
               className="w-full h-11 bg-white hover:bg-[#f6f3ee] text-[#1c1c19] border border-[#c3c8c2] text-xs uppercase tracking-widest font-medium flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.99]"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#755a21]" />
+              <Eye className="w-3.5 h-3.5 text-[#755a21]" />
               <span>Try Another Outfit</span>
             </button>
           </div>

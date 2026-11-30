@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Sparkles, ShoppingBag, Eye, Check, Info, ZoomIn } from "lucide-react";
+import { ShoppingBag, Eye, Check, Info, ZoomIn } from "lucide-react";
 
 interface VirtualTryonTeaserProps {
   onLaunchModal?: () => void;
@@ -369,7 +369,7 @@ export function VirtualTryonTeaser({ onLaunchModal, onQuickAdd }: VirtualTryonTe
                   onClick={onLaunchModal}
                   className="px-6 py-4 border border-white/20 text-white uppercase tracking-widest text-xs font-medium hover:bg-white/10 transition-colors flex items-center gap-2 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#fed892]" />
+                  <Eye className="w-3.5 h-3.5 text-[#fed892]" />
                   <span>Atelier Notes</span>
                 </button>
               )}

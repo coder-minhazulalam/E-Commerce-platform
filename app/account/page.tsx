@@ -13,7 +13,6 @@ import {
   Clock,
   ChevronRight,
   ShieldCheck,
-  Sparkles,
   MapPin,
   Phone,
   Mail,
@@ -288,7 +287,7 @@ export default function CustomerAccountPage() {
                     </div>
                     <p className="text-xs text-[#737873] mt-0.5">{user?.email}</p>
                     <p className="text-[11px] text-[#755a21] font-medium mt-1 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Complimentary Handloom Shipping & 7-Day Bespoke Exchanges Active</span>
                     </p>
                   </div>

@@ -9,7 +9,6 @@ import {
   Package,
   Calendar,
   Truck,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   MapPin,

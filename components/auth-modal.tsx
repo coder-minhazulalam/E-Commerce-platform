@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Lock, Mail, User, ShieldCheck, Sparkles, ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
+import { X, Lock, Mail, User, ShieldCheck, ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
 export function AuthModal() {

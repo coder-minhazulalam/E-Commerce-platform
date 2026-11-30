@@ -7,7 +7,6 @@ import { useSearchParams } from "next/navigation";
 import {
   Heart,
   ShoppingBag,
-  Sparkles,
   ShieldCheck,
   Truck,
   RotateCcw,
@@ -408,7 +407,7 @@ export function ProductDetailsClient({
                     }}
                     className="absolute bottom-4 right-4 z-10 px-3 py-1.5 bg-[#fcf9f4]/90 backdrop-blur-sm border border-[#c3c8c2]/50 text-[10px] uppercase tracking-wider font-semibold text-[#1c1c19] hover:bg-white flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#755a21]" />
+                    <Eye className="w-3.5 h-3.5 text-[#755a21]" />
                     <span>360° Try-On</span>
                   </button>
                 </div>
@@ -648,7 +647,7 @@ export function ProductDetailsClient({
                     }}
                     className="w-full h-12 bg-gradient-to-r from-[#243329]/5 via-[#755a21]/15 to-[#243329]/5 hover:from-[#243329]/10 hover:via-[#755a21]/25 hover:to-[#243329]/10 border border-[#755a21]/50 text-[#1c1c19] text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2.5 shadow-sm transition-all cursor-pointer active:scale-[0.99]"
                   >
-                    <Sparkles className="w-4 h-4 text-[#755a21]" />
+                    <Eye className="w-4 h-4 text-[#755a21]" />
                     <span>See It On You</span>
                   </button>
                 </div>

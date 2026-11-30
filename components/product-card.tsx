@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Heart, ShoppingBag, Eye } from "lucide-react";
+import { Heart, ShoppingBag, Eye, Tag } from "lucide-react";
 import { type OotfyProduct, formatPriceBDT } from "../lib/products";
 
 interface ProductCardProps {
@@ -117,6 +117,13 @@ export function ProductCard({
     onToggleWishlist?.(product);
   };
 
+  const discountPercent =
+    product.original_price_bdt && product.original_price_bdt > product.price_bdt
+      ? Math.round(
+          ((product.original_price_bdt - product.price_bdt) / product.original_price_bdt) * 100
+        )
+      : null;
+
   return (
     <motion.article
       whileHover={{ y: -6 }}
@@ -163,6 +170,16 @@ export function ProductCard({
           </span>
         )}
 
+        {/* Top-Right Corner: Discount Token with Luxury Gold Border & Shimmer */}
+        {discountPercent ? (
+          <div className="absolute top-3 right-3 z-20 pointer-events-none">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#243329]/95 text-[#fed892] border border-[#755a21]/50 shadow-md backdrop-blur-md text-[10px] uppercase font-bold tracking-widest">
+              <Tag className="w-2.5 h-2.5 text-[#fed892]" />
+              <span>-{discountPercent}%</span>
+            </span>
+          </div>
+        ) : null}
+
         {/* Wishlist Button with Lucide Heart & Spring Micro-interaction */}
         <motion.button
           whileHover={{ scale: 1.12 }}
@@ -171,7 +188,9 @@ export function ProductCard({
           type="button"
           aria-label={`Save ${product.name} to wishlist`}
           onClick={handleHeartClick}
-          className={`wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm shadow-sm transition-colors duration-200 cursor-pointer z-20 ${
+          className={`wishlist-btn absolute ${
+            discountPercent ? "top-11" : "top-3"
+          } right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm shadow-sm transition-colors duration-200 cursor-pointer z-20 ${
             popping ? "heart-pop" : ""
           } ${
             isWishlisted

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, PhoneCall, Sparkles } from "lucide-react";
+import { ArrowRight, ShieldCheck, PhoneCall } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
 interface SiteFooterProps {

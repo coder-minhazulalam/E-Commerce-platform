@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { OOTFY_PRODUCTS, getProducts, type OotfyProduct } from "../lib/products";
 import { SiteHeader } from "../components/site-header";
 import { HeroSection } from "../components/hero-section";
+import { LuxuryMarquee } from "../components/luxury-marquee";
 import { NewArrivalsSection } from "../components/new-arrivals-section";
 import { EidEditSection } from "../components/eid-edit-section";
 import { NocturneCampaignSection } from "../components/nocturne-campaign-section";
@@ -73,6 +74,9 @@ export default function HomePage() {
       <main className="w-full flex-1">
         {/* 2. Hero Section */}
         <HeroSection />
+
+        {/* 2.1 Infinite Luxury Marquee Running Text Ribbon */}
+        <LuxuryMarquee theme="light" />
 
         {/* 3. New Arrivals Curated Releases */}
         <NewArrivalsSection
