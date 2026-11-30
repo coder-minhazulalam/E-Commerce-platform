@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Heart, ShoppingBag, Eye } from "lucide-react";
 import { type OotfyProduct, formatPriceBDT } from "../lib/products";
 
@@ -117,7 +118,11 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col relative select-none">
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className="group flex flex-col relative select-none"
+    >
       {/* Media Box - Structured 3:4 quiet luxury aspect ratio, Garment Only */}
       <div className="relative w-full aspect-[3/4] bg-[#f6f3ee] overflow-hidden mb-3.5 cursor-pointer rounded-none border border-transparent group-hover:border-[#c3c8c2]/50 transition-all duration-300">
         {/* Placeholder skeleton while loading */}
@@ -159,7 +164,8 @@ export function ProductCard({
         )}
 
         {/* Wishlist Button with Lucide Heart */}
-        <button
+        <motion.button
+          whileTap={{ scale: 1.25 }}
           type="button"
           aria-label={`Save ${product.name} to wishlist`}
           onClick={handleHeartClick}
@@ -178,7 +184,7 @@ export function ProductCard({
                 : "text-[#434844] hover:text-[#1c1c19]"
             }`}
           />
-        </button>
+        </motion.button>
 
         {/* Hover Action Drawer: View Details on hover & Quick Add */}
         <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 flex items-center gap-2 justify-center z-20">
@@ -189,7 +195,8 @@ export function ProductCard({
             <Eye className="w-3.5 h-3.5 text-[#243329]" />
             <span>View Details</span>
           </Link>
-          <button
+          <motion.button
+            whileTap={{ scale: 0.9 }}
             type="button"
             aria-label={`Quick add ${product.name} to bag`}
             onClick={(e) => {
@@ -197,11 +204,11 @@ export function ProductCard({
               e.stopPropagation();
               onQuickAdd?.(product);
             }}
-            className="w-10 h-10 bg-[#243329] hover:bg-[#1a261e] text-white flex items-center justify-center backdrop-blur-sm shadow transition-colors active:scale-95 cursor-pointer flex-shrink-0"
+            className="w-10 h-10 bg-[#243329] hover:bg-[#1a261e] text-white flex items-center justify-center backdrop-blur-sm shadow transition-colors cursor-pointer flex-shrink-0"
             title="Quick Add to Bag"
           >
             <ShoppingBag className="w-4 h-4" />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -230,6 +237,6 @@ export function ProductCard({
           </p>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { Search, Heart, ShoppingBag, User, LogOut } from "lucide-react";
 import { useCart } from "../lib/cart-context";
 import { useAuth } from "../lib/auth-context";
@@ -134,43 +135,60 @@ export function SiteHeader({
                 ) : (
                   <>
                     {/* Search Button */}
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
                       aria-label="Search"
                       onClick={handleSearchClick}
-                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      className="text-[#434844] hover:text-[#1c1c19] flex items-center cursor-pointer p-1.5 rounded-full hover:bg-black/5"
                       type="button"
                     >
                       <Search className="w-5 h-5" />
-                    </button>
+                    </motion.button>
 
                     {/* Wishlist Button */}
-                    <button
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
                       aria-label="Wishlist"
-                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      className="text-[#434844] hover:text-[#1c1c19] flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
                       type="button"
                     >
                       <Heart className="w-5 h-5" />
                       {wishlistCount > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#755a21] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm">
+                        <motion.span
+                          key={wishlistCount}
+                          initial={{ scale: 0.6 }}
+                          animate={{ scale: 1 }}
+                          className="absolute -top-1 -right-1 w-4 h-4 bg-[#755a21] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm"
+                        >
                           {wishlistCount}
-                        </span>
+                        </motion.span>
                       )}
-                    </button>
+                    </motion.button>
 
-                    {/* Bag Button */}
-                    <button
+                    {/* Bag Button with Framer Motion Bounce */}
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
                       aria-label="Bag"
                       onClick={handleBagClick}
-                      className="text-[#434844] hover:text-[#1c1c19] transition-transform duration-200 hover:scale-110 flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
+                      className="text-[#434844] hover:text-[#1c1c19] flex items-center relative cursor-pointer p-1.5 rounded-full hover:bg-black/5"
                       type="button"
                     >
                       <ShoppingBag className="w-5 h-5" />
                       {effectiveCartCount > 0 && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#243329] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm animate-pulse">
+                        <motion.span
+                          key={effectiveCartCount}
+                          initial={{ scale: 0.5, y: -2 }}
+                          animate={{ scale: 1, y: 0 }}
+                          transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                          className="absolute -top-1 -right-1 w-4 h-4 bg-[#243329] text-[9px] font-bold text-white rounded-full flex items-center justify-center shadow-sm"
+                        >
                           {effectiveCartCount}
-                        </span>
+                        </motion.span>
                       )}
-                    </button>
+                    </motion.button>
 
                     {/* Account / Patron Profile */}
                     <div className="flex items-center gap-2">

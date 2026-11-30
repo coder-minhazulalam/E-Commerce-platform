@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { X, Lock, Mail, User, ShieldCheck, Sparkles, ArrowRight, Eye, EyeOff, KeyRound } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
@@ -15,8 +16,6 @@ export function AuthModal() {
   const [isAdminMode, setIsAdminMode] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  if (!isAuthModalOpen) return null;
 
   const isDirectorEmail = email.trim().toLowerCase() === "admin@ootfy.com" || isAdminMode;
 
@@ -50,48 +49,62 @@ export function AuthModal() {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 animate-fadeIn"
-      role="dialog"
-      aria-modal="true"
-    >
-      {/* Glassmorphic Dark Backdrop */}
-      <div
-        onClick={closeAuthModal}
-        className="fixed inset-0 bg-[#0c1712]/75 backdrop-blur-md transition-opacity"
-      />
-
-      {/* Modal Card */}
-      <div className="relative w-full max-w-md bg-[#fcf9f4] border border-[#c3c8c2]/70 shadow-2xl p-6 sm:p-8 z-10">
-        <button
-          type="button"
-          onClick={closeAuthModal}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f6f3ee] hover:bg-white border border-[#c3c8c2]/50 flex items-center justify-center text-[#737873] hover:text-[#1c1c19] transition-colors cursor-pointer"
-          aria-label="Close modal"
+    <AnimatePresence>
+      {isAuthModalOpen && (
+        <div
+          className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
         >
-          <X className="w-4 h-4" />
-        </button>
+          {/* Glassmorphic Dark Backdrop with Framer Motion fade */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={closeAuthModal}
+            className="fixed inset-0 bg-[#0c1712]/75 backdrop-blur-md cursor-pointer"
+          />
 
-        <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-full bg-[#243329] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
-            {isDirectorEmail ? (
-              <KeyRound className="w-5 h-5 text-[#fed892]" />
-            ) : (
-              <Lock className="w-5 h-5 text-[#fed892]" />
-            )}
-          </div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#755a21] font-semibold">
-            {isDirectorEmail ? "OOTFY ATELIER DIRECTOR ACCESS" : "OOTFY ATELIER PATRON ACCESS"}
-          </span>
-          <h2 className="font-serif text-2xl text-[#1c1c19] tracking-tight mt-1">
-            {isDirectorEmail ? "Admin Console Login" : "Sign In to Continue"}
-          </h2>
-          {authReason && (
-            <p className="text-xs text-[#5a605b] mt-2 bg-[#f6f3ee] py-2 px-3 border border-[#c3c8c2]/40">
-              {authReason}
-            </p>
-          )}
-        </div>
+          {/* Modal Card with Framer Motion spring pop */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ type: "spring", damping: 25, stiffness: 280 }}
+            className="relative w-full max-w-md bg-[#fcf9f4] border border-[#c3c8c2]/70 shadow-2xl p-6 sm:p-8 z-10"
+          >
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              type="button"
+              onClick={closeAuthModal}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f6f3ee] hover:bg-white border border-[#c3c8c2]/50 flex items-center justify-center text-[#737873] hover:text-[#1c1c19] transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X className="w-4 h-4" />
+            </motion.button>
+
+            <div className="text-center mb-6">
+              <div className="w-12 h-12 rounded-full bg-[#243329] text-white flex items-center justify-center mx-auto mb-3 shadow-md">
+                {isDirectorEmail ? (
+                  <KeyRound className="w-5 h-5 text-[#fed892]" />
+                ) : (
+                  <Lock className="w-5 h-5 text-[#fed892]" />
+                )}
+              </div>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#755a21] font-semibold">
+                {isDirectorEmail ? "OOTFY ATELIER DIRECTOR ACCESS" : "OOTFY ATELIER PATRON ACCESS"}
+              </span>
+              <h2 className="font-serif text-2xl text-[#1c1c19] tracking-tight mt-1">
+                {isDirectorEmail ? "Admin Console Login" : "Sign In to Continue"}
+              </h2>
+              {authReason && (
+                <p className="text-xs text-[#5a605b] mt-2 bg-[#f6f3ee] py-2 px-3 border border-[#c3c8c2]/40">
+                  {authReason}
+                </p>
+              )}
+            </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div>
@@ -203,7 +216,9 @@ export function AuthModal() {
           </button>
           <span className="text-[10px] uppercase tracking-wider text-[#737873]">Protected RBAC</span>
         </div>
-      </div>
+      </motion.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 }
